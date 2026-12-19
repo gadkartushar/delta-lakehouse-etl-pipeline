@@ -1,0 +1,17 @@
+services:
+  airflow:
+    build: .
+    command: standalone
+    ports:
+      - "8080:8080"
+    environment:
+      PROJECT_DIR: /opt/project
+      PYTHONPATH: /opt/project/src
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      SPARK_DRIVER_MEMORY: "4g"
+      DQ_MIN_ROWS: ${DQ_MIN_ROWS:-100000}
+      DQ_MAX_REJECTED_RATIO: ${DQ_MAX_REJECTED_RATIO:-0.05}
+      DQ_MAX_DUPLICATE_RATIO: ${DQ_MAX_DUPLICATE_RATIO:-0.01}
+    volumes:
+      - ./:/opt/project
+      - ./dags:/opt/airflow/dags

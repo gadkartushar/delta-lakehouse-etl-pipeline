@@ -1,0 +1,10 @@
+.git
+.venv
+__pycache__
+*.py[cod]
+data/raw/*
+lake/*
+reports/quality/*
+!data/raw/.gitkeep
+!lake/.gitkeep
+!reports/quality/.gitkeep
